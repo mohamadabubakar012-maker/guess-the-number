@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guessing Game</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            color: #333;
+        }
+        .game-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+        h1 { color: #4a5568; margin-top: 0; }
+        p { color: #718096; font-size: 1.1em; }
+        input[type="number"] {
+            width: 80px;
+            padding: 10px;
+            font-size: 1.2em;
+            text-align: center;
+            border: 2px solid #cbd5e0;
+            border-radius: 8px;
+            outline: none;
+            margin-bottom: 20px;
+        }
+        button {
+            background-color: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 1em;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover { background-color: #5a67d8; }
+        .message {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 1.1em;
+            min-height: 27px;
+        }
+        .attempts { color: #a0aec0; margin-top: 10px; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <h1>Guess the Number</h1>
+    <p>I am thinking of a number between <b>1 and 100</b>. Can you guess it?</p>
+    
+    <input type="number" id="guessInput" min="1" max="100" placeholder="50">
+    <br>
+    <button id="submitBtn">Submit Guess</button>
+    
+    <div class="message" id="message"></div>
+    <div class="attempts" id="attempts">Attempts: 0</div>
+    <button id="resetBtn" style="display: none; margin: 20px auto 0; background-color: #48bb78;">Play Again</button>
+</div>
+
+<script>
+    // Initialize game variables
+    let randomNumber = Math.floor(Math.random() * 100) + 1;
+    let attempts = 0;
+
+    const guessInput = document.getElementById('guessInput');
+    const submitBtn = document.getElementById('submitBtn');
+    const message = document.getElementById('message');
+    const attemptsDisplay = document.getElementById('attempts');
+    const resetBtn = document.getElementById('resetBtn');
+
+    // Handle the guess event
+    function checkGuess() {
+        const userGuess = parseInt(guessInput.value);
+
+        if (isNaN(userGuess) || userGuess < 1 || userGuess > 100) {
+            message.textContent = "⚠️ Please enter a number between 1 and 100.";
+            message.style.color = "#e53e3e";
+            return;
+        }
+
+        attempts++;
+        attemptsDisplay.textContent = `Attempts: ${attempts}`;
+
+        if (userGuess === randomNumber) {
+            message.textContent = `🎉 Correct! You found it in ${attempts} tries!`;
+            message.style.color = "#38a169";
+            submitBtn.disabled = true;
+            resetBtn.style.display = "block";
+        } else if (userGuess < randomNumber) {
+            message.textContent = "📉 Too low! Try a higher number.";
+            message.style.color = "#dd6b20";
+        } else {
+            message.textContent = "📈 Too high! Try a lower number.";
+            message.style.color = "#dd6b20";
+        }
+
+        guessInput.value = '';
+        guessInput.focus();
+    }
+
+    // Reset the game state
+    function resetGame() {
+        randomNumber = Math.floor(Math.random() * 100) + 1;
+        attempts = 0;
+        attemptsDisplay.textContent = "Attempts: 0";
+        message.textContent = "";
+        submitBtn.disabled = false;
+        resetBtn.style.display = "none";
+        guessInput.value = '';
+        guessInput.focus();
+    }
+
+    // Add action event listeners
+    submitBtn.addEventListener('click', checkGuess);
+    resetBtn.addEventListener('click', resetGame);
+    guessInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') checkGuess();
+    });
+</script>
+
+</body>
+</html>
